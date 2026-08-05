@@ -3,11 +3,19 @@ import Home from "./pages/Home";
 function App() {
   return(
     <>
-    <div>
-      <h1>Smart Expense Tracker</h1>
-    </div>
+     <div className="w-full flex justify-center">
+        <div className="w-fit bg-amber-100 rounded-xl p-6 shadow-lg">
+           <h1 className="text-4xl md:text-5xl font-extrabold text-center
+              bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600
+              bg-clip-text text-transparent drop-shadow-lg">Smart Expense Tracker</h1>
 
-    <Home />
+              <p className="text-center text-gray-500 text-lg mb-10">
+                Track your expenses, Manage your budget and Analyze your spending
+             </p>
+        </div>
+     </div>
+
+     <Home />
     </>
   );
   
