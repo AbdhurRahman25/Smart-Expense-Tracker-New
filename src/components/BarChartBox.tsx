@@ -23,6 +23,20 @@ function BarChartBox({ expenses }: Props) {
       .reduce((sum, expense) => sum + expense.amount, 0),
   }));
 
+  if (expenses.length === 0) {
+  return (
+    <div className="bg-white shadow rounded-xl p-5 mt-6 text-center">
+      <h2 className="text-xl font-bold mb-4">
+        Expense by Category
+      </h2>
+
+      <p className="text-gray-500">
+        No Expense Data Available
+      </p>
+    </div>
+  );
+}
+
   return (
     <div className="bg-white shadow rounded-xl p-5 mt-6">
       <h2 className="text-xl font-bold mb-4">
@@ -34,7 +48,12 @@ function BarChartBox({ expenses }: Props) {
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="category" />
           <YAxis />
-          <Tooltip />
+          <Tooltip
+ formatter={(value) => [
+   `₹${Number(value).toLocaleString("en-IN")}`,
+   "Amount",
+ ]}
+/>
           <Bar dataKey="total" />
         </BarChart>
       </ResponsiveContainer>

@@ -67,20 +67,20 @@ function ExpenseForm({onAddExpense, editingExpense}: ExpenseFormProps) {
     return (
         <form
         onSubmit={handleSubmit}
-        className='max-w-xl mx-auto mt-10 bg-white/90 backdrop-blur shadow-xl 
-        border border-gray-100 rounded-2xl p-6 hover:shadow-2xl transition duration-300'>
+        className='max-w-md mx-auto mt-6 bg-white backdrop-blur shadow-lg hover:translate-y-1
+        border border-gray-200 rounded-3xl p-5 hover:shadow-2xl transition-all duration-300'>
 
-            <h2 className='text-3xl font-extrabold mb-6 text-center bg-gradient-to-r from-blue-600
-            via-purple-600 to-pink-600 bg-clip-text text-transparent drop-shadow-lg'>
-                {editingExpense ? "Edit Expense" : "Add New Expense"}
+            <h2 className='text-2xl font-extrabold mb-5 text-center bg-gradient-to-r from-blue-600
+            via-purple-600 to-pink-600 bg-clip-text text-transparent'>
+                {editingExpense ? "EDIT EXPENSES" : "ADD NEW EXPENSES"}
             </h2>
 
             {/* Category */}
             <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className='w-full border border-gray-300 rounded-xl p-3 mb-4 focus:outline-none
-                focus:ring-2 focus:ring-blue-500 transition'>
+                className='w-full rounded-2xl border border-gray-300 px-4 py-3 mb-4 bg-gray-50 focus:bg-white
+                focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all'>
 
                 <option value="">Select Category</option>
                 <option value="Shopping">Shopping 🛒</option>
@@ -105,8 +105,8 @@ function ExpenseForm({onAddExpense, editingExpense}: ExpenseFormProps) {
                 placeholder='Enter Amount...'
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className='w-full border border-gray-300 rounded-xl p-3 mb-4 focus:outline-none
-                focus:ring-2 focus:ring-purple-500 transition' />
+                className='w-full rounded-2xl border border-gray-300 px-4 py-3 mb-4 bg-gray-50 focus:bg-white
+                focus:ring-2 focus:ring-purple-500 focus:outline-none transition-all' />
 
                     {errors.amount && ( <p className='text-red-500 
                      text-sm mb-3'>{errors.amount}</p> )}
@@ -116,8 +116,8 @@ function ExpenseForm({onAddExpense, editingExpense}: ExpenseFormProps) {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className='w-full border border-gray-300 rounded-xl p-3 mb-4 focus:outline-none
-                focus:ring-2 focus:ring-green-500 transition' />
+                className='w-full rounded-2xl border border-gray-300 px-4 py-3 mb-4 bg-gray-50 focus:bg-white
+                focus:ring-2 focus:ring-green-500 focus:outline-none transition-all' />
 
                  {errors.date && ( <p className='text-red-500 
                      text-sm mb-3'>{errors.date}</p> )}
@@ -128,16 +128,18 @@ function ExpenseForm({onAddExpense, editingExpense}: ExpenseFormProps) {
                 placeholder="Enter Note"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className='w-full border border-gray-300 rounded-xl p-3 mb-4 h-28 resize-none focus:outline-none
-                focus:ring-2 focus:ring-pink-500 transition' />
+                className='w-full rounded-2xl border border-gray-300 px-4 py-3 h-24 resize-none mb-4 bg-gray-50 focus:bg-white
+                focus:ring-2 focus:ring-pink-500 focus:outline-none transition-all' />
 
             {/* Add Button */}
             <button 
             type='submit'
-            className='w-full p-3 rounded-xl text-white font-bold
-            bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600
-            shadow-lg hover:scale-105 transition duration-300'>
-               {editingExpense ? "Update Expense" : "Add Expense"}
+            className='w-full py-3 rounded-2xl text-white
+font-semibold text-lg
+bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600
+shadow-lg hover:scale-105 hover:shadow-xl
+transition-all duration-300'>
+               {editingExpense ? "UPDATE EXPENSES" : "ADD EXPENSES"}
             </button>
         </form>
     );

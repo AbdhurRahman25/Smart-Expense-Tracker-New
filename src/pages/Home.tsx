@@ -7,6 +7,8 @@ import {Toaster, toast} from "react-hot-toast";
 import BarChartBox from "../components/BarChartBox";
 import PieChartBox from "../components/PieChartBox";
 import {useReactToPrint} from "react-to-print";
+import Swal from "sweetalert2";
+import DashboardCards from "../components/DashboardCards";
 
 
 function Home(){
@@ -14,7 +16,7 @@ function Home(){
     const pdfRef = useRef<HTMLDivElement>(null);
     const handlePrint = useReactToPrint({
         contentRef: pdfRef,
-        documentTitle: "Expense Report",
+        documentTitle: `Expense_Report_${new Date().toLocaleDateString("en-IN")}`,
     });
 
     const [expenses, setExpenses] = useState<Expense[]>(()=>{
@@ -51,47 +53,93 @@ function Home(){
     };
 
     // Delete Expense
-    const deleteExpense = (id: string) => {
-        const confirmDelete = window.confirm(
-            "Are you sure you want to delete this expense?");
+   const deleteExpense = (id: string) => {
+  Swal.fire({
+    title: "Delete Expense?",
+    text: "This expense will be permanently deleted.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#dc2626",
+    cancelButtonColor: "#6b7280",
+    confirmButtonText: "Yes, Delete",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      setExpenses((prevExpenses) =>
+        prevExpenses.filter((expense) => expense.id !== id)
+      );
 
-            if (!confirmDelete) return;
-
-           setExpenses((prevExpenses) => prevExpenses.filter
-           ((expense)=> expense.id !== id));
-
-             toast.success("Expense deleted successfully!");
+      toast.success("Expense deleted successfully!");
     }
+  });
+};
 
-    const exportCSV = () => {
-      const headers = ["Category", "Amount", "Date", "Note"];
-      const rows = expenses.map((expense) => [
-                   expense.category,
-                   expense.amount,
-                   expense.date.split("-").reverse().join("-"),
-                   expense.note,
-                  ]);
+const clearAllExpenses = () => {
+  Swal.fire({
+    title: "Clear All Expenses?",
+    text: "This will delete all expenses.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      setExpenses([]);
+      toast.success("All expenses deleted");
+    }
+  });
+};
 
-     const csvContent = [ headers.join(","),
-              ...rows.map((row) => row.join(",")),
-              ].join("\n");
+   const exportCSV = () => {
+  const headers = ["S.No", "Category", "Amount", "Date", "Note"];
 
-      const blob = new Blob([csvContent], {
-                  type: "text/csv;charset=utf-8;",
-                 });
+  const rows = expenses.map((expense, index) => [
+    index + 1,
+    expense.category,
+    expense.amount,
+    new Date(expense.date).toLocaleDateString("en-IN"),
+    expense.note,
+  ]);
 
-      const url = URL.createObjectURL(blob);
+  const csvContent = [
+    headers.join(","),
+    ...rows.map((row) => row.join(",")),
+  ].join("\n");
 
-      const link = document.createElement("a");
-           link.href = url;
-           link.download = "expenses.csv";
-           link.click();
-           URL.revokeObjectURL(url);
-    };
+  const blob = new Blob([csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `Expense_Report_${new Date().toLocaleDateString("en-IN")}.csv`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
 
       const totalExpense = expenses.reduce((sum, expense) => sum + expense.amount,0);
 
       const remainingBudget = budget - totalExpense;
+
+      const today = new Date().toISOString().split("T")[0];
+
+const todayExpense = expenses
+  .filter((expense) => expense.date === today)
+  .reduce((sum, expense) => sum + expense.amount, 0);
+
+const currentMonth = new Date().getMonth();
+const currentYear = new Date().getFullYear();
+
+const monthExpense = expenses
+  .filter((expense) => {
+    const d = new Date(expense.date);
+    return (
+      d.getMonth() === currentMonth &&
+      d.getFullYear() === currentYear
+    );
+  })
+  .reduce((sum, expense) => sum + expense.amount, 0);
 
       const budgetPercentage = budget > 0? Math.min((totalExpense / budget) * 100, 100): 0;
 
@@ -159,7 +207,7 @@ function Home(){
 
     
           <span>Total Expense</span>
-          <span>₹{totalExpense}</span>
+          <span>₹{totalExpense.toLocaleString("en-IN")}</span>
       </div>
 
       <div className="flex justify-between mb-2">
@@ -172,7 +220,7 @@ function Home(){
                  : "text-red-600 font-bold"
                 }
             >
-              ₹{remainingBudget}
+              ₹{remainingBudget.toLocaleString("en-IN")}
           </span>
       </div>
 
@@ -194,7 +242,25 @@ function Home(){
          </div>
            <SummaryCards expenses={expenses} />
 
-     
+           <DashboardCards expenses={expenses} />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+
+<div className="bg-cyan-500 text-white rounded-xl p-5">
+<h3 className="font-bold">Today's Expense</h3>
+<p className="text-2xl font-bold">
+₹{todayExpense.toLocaleString("en-IN")}
+</p>
+</div>
+
+<div className="bg-indigo-500 text-white rounded-xl p-5">
+<h3 className="font-bold">This Month Expense</h3>
+<p className="text-2xl font-bold">
+₹{monthExpense.toLocaleString("en-IN")}
+</p>
+</div>
+
+</div>
 
            
            
@@ -206,31 +272,36 @@ function Home(){
             onDeleteExpense={deleteExpense}
            onEditExpense={editExpense} />
 
+           <button onClick={clearAllExpenses}
+            className="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg mt-4">
+                🗑️ Clear All Expenses
+            </button>
+
         <div className="flex justify-end mt-4">
             <button
                 onClick={exportCSV}
                 className="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg"
                   >
-                 Export CSV
+                 📊 Export CSV
                </button>
 
             <button
                 onClick={handlePrint}
                 className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg ml-4"
               >
-                Export PDF
+                📄 Export PDF
               </button>
             </div>
 
             <div className="mt-6 ">
                 <h2 className="text-xl font-bold">
-                    Total Expense: {expenses.length}
+                    Total Entries: {expenses.length}
                 </h2>
             </div>
 
             <input
                 type="text"
-                placeholder="Search..."
+                placeholder="Search by Category, Note or Amount..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full border rounded-lg p-3 mt-4 mb-4" />

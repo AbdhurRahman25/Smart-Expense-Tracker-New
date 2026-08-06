@@ -30,6 +30,20 @@ function PieChartBox({ expenses }: Props) {
       .reduce((sum, expense) => sum + expense.amount, 0),
   }));
 
+  if (expenses.length === 0) {
+  return (
+    <div className="bg-white shadow rounded-xl p-5 mt-6 text-center">
+      <h2 className="text-xl font-bold mb-4">
+        Expense Distribution
+      </h2>
+
+      <p className="text-gray-500">
+        No Expense Data Available
+      </p>
+    </div>
+  );
+}
+
   return (
     <div className="bg-white shadow rounded-xl p-5 mt-6">
       <h2 className="text-xl font-bold mb-4">
@@ -53,7 +67,12 @@ function PieChartBox({ expenses }: Props) {
             ))}
           </Pie>
 
-          <Tooltip />
+          <Tooltip
+ formatter={(value) => [
+   `₹${Number(value).toLocaleString("en-IN")}`,
+   "Amount",
+ ]}
+/>
           <Legend />
         </PieChart>
       </ResponsiveContainer>
