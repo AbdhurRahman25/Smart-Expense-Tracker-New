@@ -9,6 +9,7 @@ import PieChartBox from "../components/PieChartBox";
 import Swal from "sweetalert2";
 import FilterBar from "../components/FilterBar";
 import BudgetTracker from "../components/BudgetTracker";
+import { useNavigate } from "react-router-dom";
 
 
 function Home(){
@@ -28,6 +29,7 @@ function Home(){
          const savedBudget = localStorage.getItem("budget");
          return savedBudget ? Number(savedBudget) : 0;
     });
+    const navigate = useNavigate();
 
     // Add Expense
     const addExpense = (expense: Expense) => {if (editingExpense) {
@@ -144,8 +146,7 @@ const clearAllExpenses = () => {
 
                </div>
 
-        {/* <div className="bg-white rounded-3xl shadow-xl p-6 h-full w-full border border-gray-200 
-        hover:scale-[1.03] transition-all duration-300 space-y-5 hover:shadow-2xl"> */}
+        
         <div className=" bg-white rounded-3xl shadow-xl p-6 hover:scale-[1.03] transition-all 
            border border-gray-200 h-full w-full hover:shadow-2xl duration-300">
                <FilterBar 
@@ -177,35 +178,48 @@ const clearAllExpenses = () => {
             expenses={filteredExpenses}
             onDeleteExpense={deleteExpense}
            onEditExpense={editExpense} />
+
+           <div className="flex flex-wrap gap-4 mt-4">
+
+  {/* Clear All */}
+  <button
+    onClick={clearAllExpenses}
+    className="bg-gradient-to-r from-rose-500 via-red-500 to-orange-500
+    hover:from-rose-600 hover:via-red-600 hover:to-orange-600
+    text-white font-bold px-6 py-3 rounded-xl
+    shadow-lg hover:shadow-xl hover:scale-105
+    transition-all duration-300 ml-10"
+  >
+    🗑️ Clear All Expenses
+  </button>
+
+  {/* View Expenses */}
+  <button
+    onClick={() => {
+      const params = new URLSearchParams({
+        search,
+        category: categoryFilter,
+        sort: sortBy,
+      });
+
+      navigate(`/expenses?${params.toString()}`);
+    }}
+    className="bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-600
+    hover:from-cyan-600 hover:via-blue-600 hover:to-violet-700
+    text-white font-bold px-6 py-3 rounded-xl
+    shadow-lg hover:shadow-xl hover:scale-105
+    transition-all duration-300"
+  >
+    👁️ View Expenses
+  </button>
+
+</div>
               
        
+
            <SummaryCards expenses={expenses} />
 
-           <BudgetTracker
-  budget={budget}
-  setBudget={setBudget}
-  totalExpense={totalExpense}
-  remainingBudget={remainingBudget}
-  budgetPercentage={budgetPercentage}
-/>
-
-           
-
           
-
-
-           
-           
-
-      
-
-      
-
-           <button onClick={clearAllExpenses}
-            className="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg mt-4">
-                🗑️ Clear All Expenses
-            </button>
-
        
            
                  

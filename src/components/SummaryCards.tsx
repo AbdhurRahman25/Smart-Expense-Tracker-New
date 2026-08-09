@@ -74,7 +74,7 @@ const monthExpense = expenses
   .reduce((sum, expense) => sum + expense.amount, 0);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-6">
+    <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-6 mt-10">
       <div className="bg-blue-500 rounded-2xl p-6 min-h-[130px] flex flex-col justify-center shadow-xl text-white hover:scale-[1.03] transition-all duration-300">
         <h3>Total</h3>
         <p className="text-2xl font-bold">₹{total.toLocaleString("en-IN")}</p>
