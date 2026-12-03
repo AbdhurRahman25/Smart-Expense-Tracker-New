@@ -1,3 +1,4 @@
+
 interface BudgetTrackerProps {
   budget: number;
   setBudget: React.Dispatch<React.SetStateAction<number>>;
@@ -13,9 +14,22 @@ function BudgetTracker({
   remainingBudget,
   budgetPercentage,
 }: BudgetTrackerProps) {
+
+  const handleBudgetChange = (value: string) => {
+    const cleanedValue = value.replace(/,/g, "");
+
+    if (cleanedValue === "") {
+      setBudget(0);
+      return;
+    }
+
+    if (!/^\d*\.?\d*$/.test(cleanedValue)) return;
+
+    setBudget(Number(cleanedValue));
+  };
+
   return (
-    <div className="bg-gradient-to-r from-green-50 via-white to-emerald-100 rounded-2xl p-6 
-    shadow-xl border border-green-200 px-5 py-3">
+    <div className="bg-gradient-to-r from-green-50 via-white to-emerald-100 rounded-2xl p-6 shadow-xl border border-green-200 px-5 py-3">
 
       <h2 className="text-3xl font-extrabold text-center mb-6 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">
         Budget Tracker
@@ -24,10 +38,17 @@ function BudgetTracker({
       {/* Budget Input */}
       <div className="relative group mb-6">
         <input
-          type="number"
+          type="text"
+          inputMode="decimal"
           placeholder=" "
-          value={budget || ""}
-          onChange={(e) => setBudget(Number(e.target.value))}
+          value={
+            budget
+              ? budget.toLocaleString("en-IN", {
+                  maximumFractionDigits: 2,
+                })
+              : ""
+          }
+          onChange={(e) => handleBudgetChange(e.target.value)}
           className="peer w-full border rounded-xl px-4 pt-6 pb-2
           hover:scale-[1.03]
           hover:border-green-500
@@ -64,13 +85,7 @@ function BudgetTracker({
       <div className="flex justify-between text-lg font-semibold mb-4">
         <span>Remaining</span>
 
-        <span
-          className={
-            remainingBudget >= 0
-              ? "text-green-600"
-              : "text-red-600"
-          }
-        >
+        <span className={remainingBudget >= 0 ? "text-green-600" : "text-red-600"}>
           ₹{remainingBudget.toLocaleString("en-IN")}
         </span>
       </div>
